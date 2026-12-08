@@ -5,6 +5,13 @@ on:
     branches:
       - main
 
+# Never run two releases at once: overlapping runs can try to publish the same chart release
+# twice and race each other pushing index.yaml to gh-pages. A queued run diffs against the
+# latest release tag, so it also releases charts from any queued run it superseded.
+concurrency:
+  group: release-charts
+  cancel-in-progress: false
+
 jobs:
   release:
     # depending on default permission settings for your org (contents being read-only or read-write for workloads), you will have to add permissions
