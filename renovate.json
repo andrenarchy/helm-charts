@@ -1,0 +1,156 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Open one PR per Helm chart when its upstream Docker image publishes a new release: update the chart's appVersion and bump the chart version (minor). Also keep the GitHub Actions used in workflows up to date.",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["custom.regex", "github-actions"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "home-assistant: appVersion is the image tag",
+      "managerFilePatterns": ["/^charts/home-assistant/Chart\\.yaml$/"],
+      "matchStrings": ["\\nappVersion:\\s*[\"']?(?<currentValue>[^\\s\"']+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/home-assistant/home-assistant"
+    },
+    {
+      "customType": "regex",
+      "description": "mathesar: appVersion is the image tag",
+      "managerFilePatterns": ["/^charts/mathesar/Chart\\.yaml$/"],
+      "matchStrings": ["\\nappVersion:\\s*[\"']?(?<currentValue>[^\\s\"']+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "mathesar/mathesar"
+    },
+    {
+      "customType": "regex",
+      "description": "photoprism: appVersion is the image tag",
+      "managerFilePatterns": ["/^charts/photoprism/Chart\\.yaml$/"],
+      "matchStrings": ["\\nappVersion:\\s*[\"']?(?<currentValue>[^\\s\"']+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "photoprism/photoprism"
+    },
+    {
+      "customType": "regex",
+      "description": "speech-to-phrase: appVersion is the image tag",
+      "managerFilePatterns": ["/^charts/speech-to-phrase/Chart\\.yaml$/"],
+      "matchStrings": ["\\nappVersion:\\s*[\"']?(?<currentValue>[^\\s\"']+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "rhasspy/wyoming-speech-to-phrase"
+    },
+    {
+      "customType": "regex",
+      "description": "vaultwarden: appVersion is the image tag",
+      "managerFilePatterns": ["/^charts/vaultwarden/Chart\\.yaml$/"],
+      "matchStrings": ["\\nappVersion:\\s*[\"']?(?<currentValue>[^\\s\"']+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "vaultwarden/server"
+    },
+    {
+      "customType": "regex",
+      "description": "whisper: appVersion is the image tag",
+      "managerFilePatterns": ["/^charts/whisper/Chart\\.yaml$/"],
+      "matchStrings": ["\\nappVersion:\\s*[\"']?(?<currentValue>[^\\s\"']+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "rhasspy/wyoming-whisper"
+    },
+    {
+      "customType": "regex",
+      "description": "wmbusmeters: image tags are release-X.Y.Z while appVersion is X.Y.Z",
+      "managerFilePatterns": ["/^charts/wmbusmeters/Chart\\.yaml$/"],
+      "matchStrings": ["\\nappVersion:\\s*[\"']?(?<currentValue>[^\\s\"']+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "wmbusmeters/wmbusmeters",
+      "extractVersionTemplate": "^release-(?<version>\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "wmbusmeters: values.yaml pins image.tag (release-X.Y.Z), which overrides appVersion, so keep it in sync in the same PR",
+      "managerFilePatterns": ["/^charts/wmbusmeters/values\\.yaml$/"],
+      "matchStrings": ["repository: wmbusmeters/wmbusmeters\\n(?:\\s*#.*\\n)*\\s*tag:\\s*[\"']?release-(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "wmbusmeters/wmbusmeters",
+      "extractVersionTemplate": "^release-(?<version>\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "zigbee2mqtt: appVersion is the image tag",
+      "managerFilePatterns": ["/^charts/zigbee2mqtt/Chart\\.yaml$/"],
+      "matchStrings": ["\\nappVersion:\\s*[\"']?(?<currentValue>[^\\s\"']+)"],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "koenkk/zigbee2mqtt"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "GitHub Actions (previously Dependabot): weekly, early Monday morning (UTC), with the labels Dependabot used",
+      "matchManagers": ["github-actions"],
+      "schedule": ["* 0-3 * * 1"],
+      "labels": ["dependencies", "github_actions"]
+    },
+    {
+      "description": "One PR per chart, always targeting the latest release. Bump the chart version (minor) in the same commit so chart-releaser publishes a new chart version.",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["charts/**"],
+      "separateMajorMinor": false,
+      "branchTopic": "{{{parentDir}}}",
+      "commitMessageTopic": "{{{parentDir}}}",
+      "commitMessageExtra": "to {{{newVersion}}}",
+      "bumpVersions": [
+        {
+          "name": "chart version",
+          "filePatterns": ["{{{packageFileDir}}}/Chart.yaml"],
+          "matchStrings": ["(?:^|\\n)version:\\s*[\"']?(?<version>\\d+\\.\\d+\\.\\d+)"],
+          "bumpType": "minor"
+        }
+      ]
+    },
+    {
+      "description": "Releases only: accept plain X.Y.Z tags, so alpha/beta/rc/dev builds and variants such as -alpine are ignored",
+      "matchManagers": ["custom.regex"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "PhotoPrism releases are tagged YYMMDD (variants such as 261029-ce are ignored). extractVersion also matches its GitHub release tags (261029-963b58c50) so release notes are found.",
+      "matchDepNames": ["photoprism/photoprism"],
+      "versioning": "regex:^(?<major>\\d{2})(?<minor>\\d{2})(?<patch>\\d{2})$",
+      "extractVersion": "^(?<version>\\d{6})(?:-[0-9a-f]{9})?$"
+    },
+    {
+      "description": "Release notes source for images without an org.opencontainers.image.source label",
+      "matchDepNames": ["mathesar/mathesar"],
+      "sourceUrl": "https://github.com/mathesar-foundation/mathesar"
+    },
+    {
+      "description": "Release notes source for images without an org.opencontainers.image.source label",
+      "matchDepNames": ["rhasspy/wyoming-speech-to-phrase"],
+      "sourceUrl": "https://github.com/OHF-Voice/speech-to-phrase"
+    },
+    {
+      "description": "Release notes source for images without an org.opencontainers.image.source label",
+      "matchDepNames": ["rhasspy/wyoming-whisper"],
+      "sourceUrl": "https://github.com/OHF-Voice/wyoming-faster-whisper"
+    },
+    {
+      "description": "Release notes source for images without an org.opencontainers.image.source label",
+      "matchDepNames": ["wmbusmeters/wmbusmeters"],
+      "sourceUrl": "https://github.com/wmbusmeters/wmbusmeters"
+    },
+    {
+      "description": "Flag major upstream updates, which usually contain breaking changes (not for calendar-versioned images, where a major is just a new year)",
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["!ghcr.io/home-assistant/home-assistant", "!photoprism/photoprism"],
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"],
+      "prBodyNotes": [
+        "> [!WARNING]\n> **Major update of `{{{depName}}}` to `{{{newVersion}}}`.** Upstream signals breaking changes: review the release notes below and any linked upgrade guides before merging."
+      ]
+    },
+    {
+      "description": "Home Assistant lists breaking changes only in its monthly release blog post, which the GitHub release notes merely link to",
+      "matchDepNames": ["ghcr.io/home-assistant/home-assistant"],
+      "matchUpdateTypes": ["minor", "major"],
+      "prBodyNotes": [
+        "> [!IMPORTANT]\n> Home Assistant documents breaking changes in the **Backward-incompatible changes** section of each monthly release post (linked from the `.0` release notes below): https://www.home-assistant.io/blog/categories/release-notes/"
+      ]
+    }
+  ]
+}
