@@ -9,7 +9,7 @@ image:
   # -- image repository
   repository: wmbusmeters/wmbusmeters
   # -- image tag
-  tag: release-1.18.0
+  tag: release-3.1.1
   # -- image pull policy
   pullPolicy: IfNotPresent
 
