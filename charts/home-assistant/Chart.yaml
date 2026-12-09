@@ -1,9 +1,9 @@
 ---
 apiVersion: v2
-appVersion: 2026.11.1
+appVersion: 2026.12.1
 description: Home Assistant
 name: home-assistant
-version: 14.106.0
+version: 14.107.0
 kubeVersion: ">=1.16.0-0"
 keywords:
   - home-assistant
