@@ -7254,6 +7254,32 @@ entries:
     version: 1.0.0
   zigbee2mqtt:
   - apiVersion: v2
+    appVersion: 2.14.4
+    created: "2026-12-09T00:08:51.620621787Z"
+    dependencies:
+    - name: common
+      repository: https://library-charts.k8s-at-home.com
+      version: 4.5.2
+    description: Bridges events and allows you to control your Zigbee devices via
+      MQTT
+    digest: c97e1ee47b6ab2af584602476694657e6358ae2134a089e7e6613eb96a848a62
+    home: https://github.com/andrenarchy/helm-charts/tree/main/charts/zigbee2mqtt
+    icon: https://www.zigbee2mqtt.io/logo.png
+    keywords:
+    - zigbee
+    - mqtt
+    - home-assistant
+    kubeVersion: '>=1.16.0-0'
+    maintainers:
+    - email: andre@gaul.io
+      name: André Gaul
+    name: zigbee2mqtt
+    sources:
+    - https://github.com/Koenkk/zigbee2mqtt
+    urls:
+    - https://github.com/andrenarchy/helm-charts/releases/download/zigbee2mqtt-9.47.0/zigbee2mqtt-9.47.0.tgz
+    version: 9.47.0
+  - apiVersion: v2
     appVersion: 2.14.3
     created: "2026-11-01T20:29:02.542430672Z"
     dependencies:
@@ -8371,4 +8397,4 @@ entries:
     urls:
     - https://github.com/andrenarchy/helm-charts/releases/download/zigbee2mqtt-9.4.2/zigbee2mqtt-9.4.2.tgz
     version: 9.4.2
-generated: "2026-12-09T00:08:16.146015956Z"
+generated: "2026-12-09T00:08:51.621031337Z"
