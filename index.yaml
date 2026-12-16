@@ -7172,6 +7172,28 @@ entries:
     version: 6.0.0
   whisper:
   - apiVersion: v2
+    appVersion: 3.13.0
+    created: "2026-12-16T09:00:59.664675525Z"
+    dependencies:
+    - name: common
+      repository: https://library-charts.k8s-at-home.com
+      version: 4.5.2
+    description: Whisper (faster-whisper)
+    digest: 9eae20a5a3daa5f8f0436ab6472fc7e0cdc9dafbce13cd21025b2faaebf94aaf
+    home: https://github.com/andrenarchy/helm-charts/tree/main/charts/whisper
+    keywords:
+    - whisper
+    kubeVersion: '>=1.16.0-0'
+    maintainers:
+    - email: andre@gaul.io
+      name: André Gaul
+    name: whisper
+    sources:
+    - https://hub.docker.com/r/rhasspy/wyoming-whisper
+    urls:
+    - https://github.com/andrenarchy/helm-charts/releases/download/whisper-1.2.0/whisper-1.2.0.tgz
+    version: 1.2.0
+  - apiVersion: v2
     appVersion: 3.12.0
     created: "2026-12-09T00:12:09.58303106Z"
     dependencies:
@@ -8491,4 +8513,4 @@ entries:
     urls:
     - https://github.com/andrenarchy/helm-charts/releases/download/zigbee2mqtt-9.4.2/zigbee2mqtt-9.4.2.tgz
     version: 9.4.2
-generated: "2026-12-11T09:04:35.909596008Z"
+generated: "2026-12-16T09:00:59.66497108Z"
